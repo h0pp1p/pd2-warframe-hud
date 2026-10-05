@@ -15,6 +15,7 @@ HUDDamagePop.SCALE_CURVE = { 1, 0.5, 1.5, 1.5 }
 HUDDamagePop.PROC_TYPE_TEXTURE_RECTS = {
 	impact = { 0, 0, 48, 48 },
 	puncture = { 48, 0, 48, 48 },
+	slash = { 96, 0, 48, 48 },
 	electricity = { 0, 48, 48, 48 },
 	heat = { 48, 48, 48, 48 },
 	toxin = { 96, 48, 48, 48 },

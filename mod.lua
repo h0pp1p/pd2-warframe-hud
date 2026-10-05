@@ -116,9 +116,11 @@ if not WFHud then
 		damage = function (val) return tostring(math.ceil(val * 100) / 10) end
 	}
 	WFHud.proc_type = {
+		blunt = "impact",
 		hurt = "impact",
 		heavy_hurt = "impact",
-		shield_knock = "impact",
+		sharp = "slash",
+		shield_knock = "blast",
 		expl_hurt = "blast",
 		taser_tased = "electricity"
 	}
@@ -210,19 +212,22 @@ if not WFHud then
 		local pos = not attack_data.fire_dot_data and (col_ray.position or col_ray.hit_position or attack_data.pos) or mvector3.copy(unit:movement():m_stand_pos())
 
 		local proc
+		local result = attack_data.result and attack_data.result.type
 		if attack_data.variant == "fire" then
 			proc = "heat"
 		elseif attack_data.variant == "poison" then
-			proc = "toxin"
+			proc = attack_data.blood_reaper_slash and "slash" or "toxin"
 		elseif col_ray.body and col_ray.body:name() == unit:character_damage()._ids_plate_name then
 			proc = "puncture"
-		else
-			local result = attack_data.result and attack_data.result.type
-			proc = WFHud.proc_type[result] or result
+		elseif WFHud.proc_type[result] then
+			proc = WFHud.proc_type[result]
+		elseif attack_data.variant == "melee" and attack_data.name_id then
+			local melee_td = tweak_data.blackmarket.melee_weapons[attack_data.name_id]
+			proc = WFHud.proc_type[melee_td and melee_td.stats and melee_td.stats.weapon_type]
 		end
 
 		local damage = attack_data.damage > 0 and attack_data.raw_damage or attack_data.damage
-		return HUDDamagePop:new(self:panel(), pos, damage, proc, attack_data.critical_hit, attack_data.headshot)
+		return HUDDamagePop:new(self:panel(), pos, damage, proc or result, attack_data.critical_hit, attack_data.headshot)
 	end
 
 	function WFHud:add_buff(category, upgrade, value, duration, cooldown)
