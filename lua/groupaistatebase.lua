@@ -22,7 +22,9 @@ Hooks:PostHook(GroupAIStateBase, "on_enemy_registered", "on_enemy_registered_wfh
 		WFHud.boss_bar:set_unit(unit)
 	else
 		self:add_listener("wf_hud_boss", { "enemy_weapons_hot" }, function()
-			WFHud.boss_bar:set_unit(unit)
+			if alive(unit) and not unit:character_damage()._dead then
+				WFHud.boss_bar:set_unit(unit)
+			end
 		end)
 	end
 end)

@@ -126,15 +126,17 @@ function HUDBossBar:_animate_hide(panel)
 end
 
 function HUDBossBar:set_unit(unit)
-	if not alive(unit) and not self._fading_out then
+	if not alive(unit) then
 		if alive(self._unit) then
 			self._unit:character_damage():remove_listener("wfhud_boss_bar")
 			self._unit:base():remove_destroy_listener("wfhud_boss_bar")
 		end
 		self._unit = nil
 
-		self._fading_out = true
-		self._panel:animate(callback(self, self, "_animate_hide"))
+		if self:visible() and not self._fading_out then
+			self._fading_out = true
+			self._panel:animate(callback(self, self, "_animate_hide"))
+		end
 		return
 	end
 
